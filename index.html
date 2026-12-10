@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brayan Sena Portfólio</title>
+<meta name="claude:search" content="Portfólio bilíngue (português e inglês) de um criador de vídeo, marketing e IA generativa. Mostra vídeos de campanhas, animações, mascotes 3D, anúncios conceito e projetos de código, com player de vídeo e troca de idioma. Visual escuro e cinematográfico, como um showreel de estúdio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a creator's showreel, cinematic and confident
+   IDEA a screening room: the page plays like a studio reel, each work a "take" with its credits
+   PICTURE full-bleed looping reel of his own AI footage behind the name
+   COLOUR one night palette: soot #0c0b0a, bone #f1ece4, fog #8d877e, rec-light red #ff4436
+   TYPE Big Shoulders Display (film credits) + Inter
+   LAYOUT laptop: reel fills the first screen, name low-left, nav on top; phone: same, stacked captions */
+:root{color-scheme:dark;--bg:#0c0b0a;--panel:#161412;--line:#2a2724;--ink:#f1ece4;--fog:#8d877e;--rec:#ff4436}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--fog);max-width:62ch;margin:14px 0 0;font-size:17px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rec);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);background:linear-gradient(#0c0b0ae6,#0c0b0a00)}
+.brand{font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--rec);box-shadow:0 0 12px var(--rec);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--fog);font-size:14px;font-weight:500}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;padding:8px 12px;font-size:13px;font-weight:600;color:var(--fog);min-height:36px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:720px){.links{display:none}.lang{margin-left:auto}}
+.hero{position:relative;min-height:min(100svh,880px);display:grid;align-items:end;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c0b0ae0 0%,#0c0b0a99 38%,#0c0b0a1a 70%),linear-gradient(180deg,#0c0b0a66 0%,#0c0b0a00 30%,#0c0b0a99 72%,#0c0b0a 100%)}
+.hero h1,.hero p{text-shadow:0 2px 24px #000a}
+.hero .in{position:relative;z-index:2;padding:0 max(5vw,16px) clamp(36px,6vw,72px);max-width:1340px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(56px,11vw,148px)}
+.hero p{font-size:clamp(17px,2vw,21px);max-width:44ch;margin:14px 0 22px;color:#e2dcd2}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#f1ece466}
+.btn:hover{transform:translateY(-1px)}
+.stats{display:flex;gap:clamp(20px,4vw,48px);flex-wrap:wrap;margin-top:34px;padding-top:20px;border-top:1px solid #f1ece42e}
+.stats b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:clamp(30px,4vw,44px);line-height:1}
+.stats span{color:var(--fog);font-size:14px}
+</style>
+<nav class="nav" aria-label="Principal">
+  <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Brayan Sena</a>
+  <div class="links">
+    <a href="#ia" data-i="nav1">Vídeos com IA</a>
+    <a href="#mascotes" data-i="nav2">Mascotes e 3D</a>
+    <a href="#clara">Alice</a>
+    <a href="#codigo" data-i="nav3">Código</a>
+    <a href="#contato" data-i="nav4">Contato</a>
+  </div>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" id="lang-pt" aria-pressed="true">PT</button>
+    <button type="button" id="lang-en" aria-pressed="false">EN</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <video src="v/hero.mp4" poster="img/universo-impercap.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="in">
+    <h1>Brayan Sena</h1>
+    <p data-i="heroP">Crio vídeos, campanhas e mascotes com IA generativa, e escrevo o código das ferramentas que uso. Marketing na Impercap Saunas, em São Paulo.</p>
+    <div class="cta">
+      <button class="btn" type="button" id="reel-btn"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3 1l12 7-12 7z"/></svg><span data-i="heroB0">Assistir showreel</span></button>
+      <a class="btn ghost" href="#ia" data-i="heroB1">Ver os trabalhos</a>
+      <a class="btn ghost" href="#contato" data-i="heroB2">Falar comigo</a>
+    </div>
+    <div class="stats">
+      <div><b>20</b><span data-i="st1">vídeos neste portfólio</span></div>
+      <div><b>5</b><span data-i="st2">mascotes criados para a marca</span></div>
+      <div><b>10</b><span data-i="st3">ferramentas de IA no dia a dia</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:36px}
+.head h2{font-size:clamp(40px,6vw,72px)}
+.head .lede{margin:0}
+@media(max-width:720px){.head{grid-template-columns:minmax(0,1fr)}}
+.feat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:40px}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px}
+.card{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:12px}
+.thumb{position:relative;border-radius:10px;overflow:hidden;background:var(--panel);aspect-ratio:16/9}
+.card.v .thumb{aspect-ratio:9/16}
+.grid.verts{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none;transition:transform .5s}
+.thumb video{opacity:0;transition:opacity .3s}
+.card:hover .thumb video,.card:focus-visible .thumb video{opacity:1}
+.card:hover .thumb img{transform:scale(1.04)}
+.play{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:#0c0b0acc;border:1px solid #f1ece455;display:grid;place-items:center}
+.play svg{width:16px;height:16px;fill:var(--ink);margin-left:3px}
+.dur{position:absolute;right:12px;top:12px;font-size:12px;font-weight:600;background:#0c0b0acc;padding:3px 8px;border-radius:6px;font-variant-numeric:tabular-nums}
+.card h3{font-size:24px}
+.meta{color:var(--fog);font-size:14px;line-height:1.5}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink);margin-right:6px}
+.tag.rec{border-color:#ff443666;color:#ff8a80}
+.feat .card h3{font-size:clamp(28px,3.4vw,40px)}
+.feat p{color:var(--fog);margin:0 0 12px}
+.sub{display:flex;align-items:baseline;gap:14px;margin:56px 0 20px;flex-wrap:wrap}
+.sub h3{font-size:32px}
+.sub p{color:var(--fog);margin:0;font-size:15px}
+.note{font-size:13px;color:var(--fog);margin-top:16px}
+</style>
+<main>
+<section class="band" id="ia">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i="iaT">Vídeos e campanhas com IA</h2>
+      <p class="lede" data-i="iaL">Grande parte do meu trabalho na Impercap é produzir vídeo com IA generativa: lançamentos de produto, datas comemorativas, conteúdo educativo e uma série animada da marca. Da ideia ao roteiro, das imagens à voz e à edição final, com Flow, Higgsfield, Seedance 2.0 e ElevenLabs.</p>
+    </div>
+    <div class="feat" id="featured"></div>
+    <div class="sub"><h3 data-i="s1">Lançamentos de produto</h3><p data-i="s1p">Vídeos para apresentar equipamentos da linha Impercap.</p></div>
+    <div class="grid" id="g-prod"></div>
+    <div class="sub"><h3 data-i="s2">Histórias e conteúdo vertical</h3><p data-i="s2p">Formatos para Reels, TikTok e Shorts.</p></div>
+    <div class="grid verts" id="g-vert"></div>
+    <div class="sub"><h3 data-i="s3">Anúncios conceito</h3><p data-i="s3p">Estudos pessoais de publicidade com IA, para testar estética de produto premium.</p></div>
+    <div class="grid" id="g-spec"></div>
+    <p class="note" data-i="specN">Monster Energy, Malbec e Kooi Mooa são marcas de seus donos. Estes vídeos são estudos pessoais, sem vínculo nem encomenda das marcas.</p>
+  </div>
+</section>
+
+<style>
+.cast{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.cast figure{margin:0;border-radius:12px;overflow:hidden;background:#eceae6;position:relative;grid-column:span 2}
+.cast figure:nth-child(-n+2){grid-column:span 3}
+.cast img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.cast figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(#0c0b0a00,#0c0b0ad9);color:var(--ink);font-size:14px}
+.cast figcaption b{display:block;font-family:"Big Shoulders Display",sans-serif;font-size:24px;line-height:1.1}
+@media(max-width:820px){.cast{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cast figure,.cast figure:nth-child(-n+2){grid-column:span 1}.cast figure:first-child{grid-column:span 2}}
+@media(max-width:480px){.cast{grid-template-columns:minmax(0,1fr)}.cast figure,.cast figure:first-child{grid-column:span 1}}
+</style>
+<section class="band" id="mascotes" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i="mT">Mascotes e personagens 3D</h2>
+      <p class="lede" data-i="mL">Criei os mascotes registrados da Impercap: Saunito, Hipercapivara, Haven, Auren e Capitão Infravermelho. Cada um tem folha de personagem com vistas, poses e expressões, e vira protagonista de vídeos e campanhas.</p>
+    </div>
+    <div class="cast" id="cast"></div>
+    <div class="sub"><h3 data-i="mV">Os personagens em movimento</h3></div>
+    <div class="grid" id="g-masc"></div>
+    <div class="sub"><h3 data-i="m3">Modelos 3D de produto</h3><p data-i="m3p">Equipamentos modelados em 3D para vídeos e materiais de venda.</p></div>
+    <div class="grid" id="g-m3d"></div>
+    
+  </div>
+</section>
+
+<style>
+.sheets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sheets img{width:100%;border-radius:10px;aspect-ratio:3/2;object-fit:cover}
+@media(max-width:600px){.sheets{grid-template-columns:minmax(0,1fr)}}
+.persona{margin:0 0 28px}.persona div{grid-template-columns:minmax(0,10em) minmax(0,1fr)}
+.ai-badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:#ff44361f;border:1px solid #ff443666;color:#ffb0a8;margin-top:16px}
+</style>
+<section class="band" id="clara">
+  <div class="wrap">
+    <div class="head">
+      <div><h2 data-i="clT">Alice Bennett, influenciadora de IA</h2><span class="ai-badge" data-i="clB">Personagem 100% gerada por IA</span></div>
+      <p class="lede" data-i="clL">Criei a Alice do zero no Higgsfield: rosto, personalidade, guarda-roupa e jeito de falar para a câmera. O desafio é manter a mesma pessoa em qualquer roupa, ângulo e cena. Para isso, cada look tem uma folha de personagem com cinco vistas antes de virar vídeo.</p>
+    </div>
+    <dl class="facts persona" id="persona"></dl>
+    <div class="sheets" id="g-sheets"></div>
+    <div class="sub"><h3 data-i="clV">Vídeos no estilo selfie</h3><p data-i="clVp">Conteúdo vertical em primeira pessoa, como o de uma criadora real.</p></div>
+    <div class="grid verts" id="g-clara"></div>
+  </div>
+</section>
+
+<style>
+.code{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.code{grid-template-columns:minmax(0,1fr)}}
+.proj{border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(160deg,#1a1715,#100f0d)}
+.proj h3{font-size:30px}
+.proj p{margin:0;color:var(--fog)}
+.proj .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.glyph{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center}
+.glyph svg{width:22px;height:22px;stroke:var(--rec);fill:none;stroke-width:1.6}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.tool{padding:10px 16px;border:1px solid var(--line);border-radius:999px;font-weight:500;font-size:15px}
+.tool small{color:var(--fog);margin-left:6px;font-size:13px}
+</style>
+<section class="band" id="codigo">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i="cT">Código e ferramentas</h2>
+      <p class="lede" data-i="cL">Quando uma ferramenta não existe, eu construo. Uso IA para programar mais rápido, mas entendo e ajusto o que vai para produção.</p>
+    </div>
+    <div class="feat astra-feat"><div id="g-astra"></div><div><span class="tag rec" data-i="aTag">Projeto pessoal</span><p style="margin-top:14px;color:var(--fog)" data-i="aDesc">O ASTRA é a plataforma que estou construindo para os meus projetos de engenharia mecânica. Aqui, a inspeção de uma garra paralela de 15 kg: lista de componentes, visualização 3D, montagem e exportação dos arquivos.</p></div></div>
+    <div class="code" id="g-code"></div>
+    <div class="sub"><h3 data-i="tT">Ferramentas de IA que uso</h3></div>
+    <div class="tools" id="g-tools" style="margin-top:0"></div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+.about h2{font-size:clamp(40px,6vw,72px)}
+.about p{color:#d9d3c9;margin:0 0 14px;font-size:17px}
+.facts{display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--fog);font-size:14px}
+.facts dd{margin:0}
+.side{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:start}
+.me{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:12px;filter:grayscale(.15) contrast(1.05)}
+@media(max-width:1000px){.side{grid-template-columns:minmax(0,1fr)}.me{max-width:260px}}
+</style>
+<section class="band" id="sobre" style="background:var(--panel)">
+  <div class="wrap about">
+    <div>
+      <h2 data-i="aT">Sobre mim</h2>
+      <p data-i="a1">Tenho 19 anos e trabalho como auxiliar de marketing na Impercap Saunas, empresa com mais de 30 anos no mercado de saunas e bem-estar. Lá eu crio conteúdo, produzo vídeos com IA, desenvolvi os mascotes da marca e construo ferramentas digitais.</p>
+      <p data-i="a2">Também sei vender: na feira da Anapp, conduzi a negociação de um produto de alto valor que só tinha mostruário e encaminhei os clientes ao comercial, gerando fila de encomendas. Antes, fui jovem aprendiz em serviços administrativos numa multinacional.</p>
+      <p data-i="a3">Em 2027 começo Engenharia Mecânica. Quero crescer em tecnologia, unindo comunicação, negócios e engenharia.</p>
+    </div>
+    <div class="side">
+    <img class="me" src="img/brayan.jpg" alt="Brayan Sena" width="640" height="800">
+    <dl class="facts">
+      <div><dt data-i="f1">Hoje</dt><dd data-i="f1v">Auxiliar de Marketing, Impercap Saunas (desde maio de 2026)</dd></div>
+      <div><dt data-i="f2">Faço</dt><dd data-i="f2v">Vídeo com IA, edição, mascotes 3D, roteiro, desenvolvimento web</dd></div>
+      <div><dt data-i="f3">Idiomas</dt><dd data-i="f3v">Português nativo, espanhol intermediário, inglês em desenvolvimento, russo básico</dd></div>
+      <div><dt data-i="f4">Formação</dt><dd data-i="f4v">Engenharia Mecânica, início em 2027; cursos de IA generativa e IA para programação</dd></div>
+      <div><dt data-i="f5">Base</dt><dd>São Paulo, Brasil</dd></div>
+    </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.contact h2{font-size:clamp(48px,9vw,120px)}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.mail code{font:600 clamp(18px,2.4vw,26px) Inter,sans-serif;overflow-wrap:anywhere}
+.copied{color:var(--rec);font-size:14px;min-height:1.4em}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:24px max(5vw,16px);border-top:1px solid var(--line);color:var(--fog);font-size:13px}
+</style>
+<section class="band contact" id="contato">
+  <div class="wrap">
+    <h2 data-i="kT">Vamos criar algo juntos?</h2>
+    <p class="lede" data-i="kL">Estou aberto a oportunidades em marketing, conteúdo e tecnologia. Me chama por e-mail ou no LinkedIn.</p>
+    <div class="mail">
+      <code id="email">brayansenaleonardi@gmail.com</code>
+      <button class="btn" type="button" id="copy" data-i="kC">Copiar e-mail</button>
+      <a class="btn ghost" href="https://www.linkedin.com/in/brayansenaleonardi/">LinkedIn</a>
+    </div>
+    <p class="copied" id="copied" aria-live="polite"></p>
+  </div>
+</section>
+<footer><span>Brayan Sena Leonardi · 2026</span><span data-i="foot">Vídeos da Impercap exibidos como amostra de trabalho.</span></footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:#000000ee;display:none;place-items:center;padding:56px 16px 16px}
+.modal.on{display:grid}
+.modal video{max-height:calc(100svh - 120px);max-width:min(1200px,100%);width:auto;border-radius:8px;background:#000}
+.modal .x{position:absolute;top:12px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid #f1ece455;background:#0c0b0a;font-size:20px}
+.modal .cap{position:absolute;top:18px;left:16px;right:72px;font-weight:600;font-size:15px;color:var(--fog)}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Player">
+  <div class="cap" id="cap"></div>
+  <button class="x" type="button" id="close" aria-label="Fechar">✕</button>
+  <video id="player" controls playsinline></video>
+</div>
+
+<script>
+{
+const W=[
+ {id:'showreel',g:'reel',d:'0:58',t:{pt:'Showreel 2026',en:'Showreel 2026'},k:{pt:'',en:''}},
+ {id:'universo-impercap',g:'feat',d:'1:19',t:{pt:'Universo Impercap, episódio 1',en:'Impercap Universe, episode 1'},k:{pt:'Série animada da marca',en:'Brand animated series'},x:{pt:'Primeiro episódio da série que conta a origem do universo Impercap, com os mascotes como personagens. Produzido com IA generativa, do roteiro à edição.',en:'First episode of a series telling the origin of the Impercap universe, with the mascots as characters. Produced with generative AI, from script to final edit.'}},
+ {id:'gold-line',g:'prod',d:'0:47',t:{pt:'Gold Line',en:'Gold Line'},k:{pt:'Lançamento do gerador de vapor elétrico',en:'Electric steam generator launch'}},
+ {id:'king-360',g:'prod',d:'1:09',t:{pt:'King 360',en:'King 360'},k:{pt:'Apresentação de aquecedor para sauna',en:'Sauna heater showcase'}},
+ {id:'aquecedor-pedras',g:'prod',d:'0:10',t:{pt:'Aquecedor com pedras vulcânicas',en:'Volcanic stone heater'},k:{pt:'Vídeo curto de produto · ElevenLabs, Seedance 2.0',en:'Short product video · ElevenLabs, Seedance 2.0'}},
+ {id:'dia-das-maes',g:'vert',v:1,d:'2:11',t:{pt:'Dia das Mães 2026',en:'Mother’s Day 2026'},k:{pt:'Campanha em estilo massinha',en:'Claymation-style campaign'}},
+ {id:'cerebro-sauna',g:'vert',v:1,d:'1:46',t:{pt:'O Cérebro e a Sauna',en:'The Brain and the Sauna'},k:{pt:'Conteúdo educativo baseado em estudos científicos',en:'Educational video based on scientific studies'}},
+ {id:'doacao-sangue',g:'vert',v:1,d:'0:16',t:{pt:'Dia Mundial do Doador de Sangue',en:'World Blood Donor Day'},k:{pt:'Campanha com o Saunito',en:'Campaign starring Saunito'}},
+ {id:'monster',g:'spec',d:'0:10',t:{pt:'Monster Energy Ultra',en:'Monster Energy Ultra'},k:{pt:'Anúncio conceito · ElevenLabs, Seedance 2.0',en:'Spec ad · ElevenLabs, Seedance 2.0'},s:1},
+ {id:'kooi-mooa',g:'spec',d:'0:08',t:{pt:'Kooi Mooa',en:'Kooi Mooa'},k:{pt:'Estudo de marca · bebida gelada de café e chocolate',en:'Brand study · iced coffee and chocolate drink'},s:1},
+ {id:'malbec',g:'spec',d:'0:10',t:{pt:'Malbec Gold',en:'Malbec Gold'},k:{pt:'Anúncio conceito · ElevenLabs, Seedance 2.0',en:'Spec ad · ElevenLabs, Seedance 2.0'},s:1,v:1},
+ {id:'saunito-x',g:'masc',d:'0:09',t:{pt:'Saunito apresenta',en:'Saunito intro'},k:{pt:'Vinheta 3D do mascote principal',en:'3D bumper for the main mascot'}},
+ {id:'modelo-3d-aquecedor',g:'m3d',d:'0:19',t:{pt:'Aquecedor elétrico em inox',en:'Stainless electric heater'},k:{pt:'Modelo 3D de equipamento Impercap',en:'3D model of an Impercap product'}},
+ {id:'astra',g:'astra',d:'0:35',t:{pt:'ASTRA em funcionamento',en:'ASTRA in action'},k:{pt:'Inspeção de uma garra paralela de 15 kg: componentes, montagem e memória de cálculo',en:'Inspecting a 15 kg parallel gripper: parts, assembly and calculation report'}},
+ {id:'clara-1',g:'clara',v:1,d:'0:27',t:{pt:'Look acadêmico',en:'Academic look'},k:{pt:'Selfie falando para a câmera',en:'Talking-to-camera selfie'}},
+ {id:'clara-2',g:'clara',v:1,d:'0:15',t:{pt:'Look acadêmico, corpo inteiro',en:'Academic look, full body'},k:{pt:'Movimento e dança',en:'Movement and dance'}},
+ {id:'clara-3',g:'clara',v:1,d:'0:12',t:{pt:'Boina e vestido xadrez',en:'Beret and plaid dress'},k:{pt:'Movimento e dança',en:'Movement and dance'}},
+ {id:'clara-4',g:'clara',v:1,d:'0:12',t:{pt:'Boina e vestido xadrez',en:'Beret and plaid dress'},k:{pt:'Poses no espelho',en:'Mirror poses'}},
+ {id:'clara-5',g:'clara',v:1,d:'0:10',t:{pt:'Jaqueta de couro, sem óculos',en:'Leather jacket, no glasses'},k:{pt:'Selfie em close',en:'Close-up selfie'}},
+ {id:'clara-6',g:'clara',v:1,d:'0:15',t:{pt:'Jaqueta de couro, à noite',en:'Leather jacket, at night'},k:{pt:'Selfie em movimento',en:'Moving selfie'}},
+ {id:'saunito-pets',g:'masc',d:'1:14',t:{pt:'Apresentação dos mascotes',en:'Meet the mascots'},k:{pt:'Folhas de personagem: vistas, poses e expressões',en:'Character sheets: turnarounds, poses and expressions'}}
+];
+const M=[
+ {f:'saunito',n:'Saunito',pt:'O mascote principal da marca',en:'The brand’s main mascot'},
+ {f:'hipercapivara',n:'Hipercapivara',pt:'O lado divertido e brasileiro',en:'The playful, Brazilian side'},
+ {f:'haven',n:'Haven',pt:'A sauna-barril que ganha vida',en:'The barrel sauna come to life'},
+ {f:'auren',n:'Auren',pt:'O sábio do universo Impercap',en:'The sage of the Impercap universe'},
+ {f:'capitao',n:{pt:'Capitão Infravermelho',en:'Captain Infrared'},pt:'O herói das cabines infravermelhas',en:'The hero of the infrared cabins'}
+];
+const PER=[
+ [{pt:'Nome',en:'Name'},{pt:'Alice Bennett, a Allie',en:'Alice Bennett, “Allie”'}],
+ [{pt:'Idade',en:'Age'},{pt:'22 anos',en:'22'}],
+ [{pt:'Personalidade',en:'Personality'},{pt:'Introspectiva, romântica, curiosa e levemente irônica',en:'Introspective, romantic, curious and slightly ironic'}],
+ [{pt:'Interesses',en:'Interests'},{pt:'Literatura clássica, fotografia analógica, natureza, antiguidades e poesia',en:'Classic literature, film photography, nature, antiques and poetry'}],
+ [{pt:'Estética',en:'Aesthetic'},{pt:'Dark Academia, Cottagecore e Vintage British',en:'Dark Academia, Cottagecore and Vintage British'}],
+ [{pt:'Ferramenta',en:'Tool'},{pt:'Higgsfield',en:'Higgsfield'}]
+];
+const P=[
+ {i:'M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10',t:{pt:'Visualizador 3D de produto',en:'3D product viewer'},x:{pt:'Modelo BIM (IFC) de um gerador de vapor criado a partir de 4 fotos, num visualizador 360° interativo no navegador.',en:'BIM (IFC) model of a steam generator built from 4 photos, in an interactive 360° browser viewer.'},s:['Three.js','IFC / BIM','JavaScript']},
+ {i:'M4 4h16v16H4zM4 9h16M9 9v11',t:{pt:'Extensão do Chrome com o Saunito',en:'Chrome extension with Saunito'},x:{pt:'O mascote vira um personagem 3D arrastável na tela, com física e animação de giro em 8 ângulos. Feita no Manifest V3.',en:'The mascot becomes a draggable 3D character on screen, with physics and an 8-angle turntable animation. Built on Manifest V3.'},s:['JavaScript','Manifest V3','Sprites']},
+ {i:'M3 12h4l3-8 4 16 3-8h4',t:{pt:'ASTRA',en:'ASTRA'},x:{pt:'Minha plataforma pessoal de projetos de engenharia mecânica: visualizadores 3D e módulo de memória de cálculo.',en:'My personal platform for mechanical engineering projects: 3D viewers and a calculation report module.'},s:['Python','Three.js','JSON']},
+ {i:'M8 6l-6 6 6 6M16 6l6 6-6 6',t:{pt:'Páginas interativas de lançamento',en:'Interactive launch pages'},x:{pt:'Vitrines animadas, ficha técnica interativa e vinheta de feira para produtos Impercap, além de um site completo redesenhado.',en:'Animated showcases, an interactive spec sheet and a trade-fair intro for Impercap products, plus a full website redesign.'},s:['HTML','CSS','JavaScript']}
+];
+const T=[['Flow'],['Kling'],['Higgsfield'],['ElevenLabs'],['Seedance 2.0'],['Gemini'],['ChatGPT / Codex'],['Claude'],['Jules'],['Perplexity']];
+const S={
+ nav1:['Vídeos com IA','AI videos'],nav2:['Mascotes e 3D','Mascots & 3D'],nav3:['Código','Code'],nav4:['Contato','Contact'],
+ heroP:['Crio vídeos, campanhas e mascotes com IA generativa, e escrevo o código das ferramentas que uso. Marketing na Impercap Saunas, em São Paulo.','I make videos, campaigns and mascots with generative AI, and I write the code for the tools I use. Marketing at Impercap Saunas, São Paulo.'],
+ heroB0:['Assistir showreel','Watch showreel'],
+ heroB1:['Ver os trabalhos','See the work'],heroB2:['Falar comigo','Get in touch'],
+ st1:['vídeos neste portfólio','videos in this portfolio'],st2:['mascotes criados para a marca','mascots created for the brand'],st3:['ferramentas de IA no dia a dia','AI tools in daily use'],
+ iaT:['Vídeos e campanhas com IA','AI videos and campaigns'],
+ iaL:['Grande parte do meu trabalho na Impercap é produzir vídeo com IA generativa: lançamentos de produto, datas comemorativas, conteúdo educativo e uma série animada da marca. Da ideia ao roteiro, das imagens à voz e à edição final, com Flow, Higgsfield, Seedance 2.0 e ElevenLabs.','Most of my work at Impercap is producing video with generative AI: product launches, seasonal campaigns, educational content and a brand animated series. From idea to script, from images to voice and final edit, with Flow, Higgsfield, Seedance 2.0 and ElevenLabs.'],
+ s1:['Lançamentos de produto','Product launches'],s1p:['Vídeos para apresentar equipamentos da linha Impercap.','Videos introducing Impercap equipment.'],
+ s2:['Histórias e conteúdo vertical','Stories and vertical content'],s2p:['Formatos para Reels, TikTok e Shorts.','Formats for Reels, TikTok and Shorts.'],
+ s3:['Anúncios conceito','Spec ads'],s3p:['Estudos pessoais de publicidade com IA, para testar estética de produto premium.','Personal AI advertising studies, exploring premium product aesthetics.'],
+ specN:['Monster Energy, Malbec e Kooi Mooa são marcas de seus donos. Estes vídeos são estudos pessoais, sem vínculo nem encomenda das marcas.','Monster Energy, Malbec and Kooi Mooa belong to their owners. These videos are personal studies, not affiliated with or commissioned by the brands.'],
+ m3:['Modelos 3D de produto','3D product models'],m3p:['Equipamentos modelados em 3D para vídeos e materiais de venda.','Equipment modelled in 3D for videos and sales material.'],
+ aTag:['Projeto pessoal','Personal project'],aDesc:['O ASTRA é a plataforma que estou construindo para os meus projetos de engenharia mecânica. Aqui, a inspeção de uma garra paralela de 15 kg: lista de componentes, visualização 3D, montagem e exportação dos arquivos.','ASTRA is the platform I’m building for my mechanical engineering projects. Here, inspecting a 15 kg parallel gripper: parts list, 3D view, assembly and file export.'],
+ clT:['Alice Bennett, influenciadora de IA','Alice Bennett, AI influencer'],clB:['Personagem 100% gerada por IA','100% AI-generated character'],
+ clL:['Criei a Alice do zero no Higgsfield: rosto, personalidade, guarda-roupa e jeito de falar para a câmera. O desafio é manter a mesma pessoa em qualquer roupa, ângulo e cena. Para isso, cada look tem uma folha de personagem com cinco vistas antes de virar vídeo.','I created Alice from scratch in Higgsfield: face, personality, wardrobe and the way she talks to camera. The challenge is keeping the same person across any outfit, angle and scene. So every look gets a five-view character sheet before it becomes video.'],
+ clV:['Vídeos no estilo selfie','Selfie-style videos'],clVp:['Conteúdo vertical em primeira pessoa, como o de uma criadora real.','First-person vertical content, like a real creator’s.'],
+ mV:['Os personagens em movimento','The characters in motion'],
+ mT:['Mascotes e personagens 3D','Mascots and 3D characters'],
+ mL:['Criei os personagens da Impercap: Saunito, Hipercapivara, Haven, Auren e Capitão Infravermelho. Cada um tem folha de personagem com vistas, poses e expressões, e vira protagonista de vídeos e campanhas.','I created Impercap’s registered mascots: Saunito, Hipercapivara, Haven, Auren and Captain Infrared. Each has a character sheet with turnarounds, poses and expressions, and stars in videos and campaigns.'],
+ cT:['Código e ferramentas','Code and tools'],cL:['Quando uma ferramenta não existe, eu construo. Uso IA para programar mais rápido, mas entendo e ajusto o que vai para produção.','When a tool doesn’t exist, I build it. I use AI to code faster, but I understand and adjust what ships.'],
+ tT:['Ferramentas de IA que uso','AI tools I use'],
+ aT:['Sobre mim','About me'],
+ a1:['Tenho 19 anos e trabalho como auxiliar de marketing na Impercap Saunas, empresa com mais de 30 anos no mercado de saunas e bem-estar. Lá eu crio conteúdo, produzo vídeos com IA, desenvolvi os mascotes da marca e construo ferramentas digitais.','I’m 19 and work as a marketing assistant at Impercap Saunas, a company with over 30 years in the sauna and wellness market. I create content, produce AI videos, developed the brand’s mascots and build digital tools.'],
+ a2:['Também sei vender: na feira da Anapp, conduzi a negociação de um produto de alto valor que só tinha mostruário e encaminhei os clientes ao comercial, gerando fila de encomendas. Antes, fui jovem aprendiz em serviços administrativos numa multinacional.','I can sell, too: at the Anapp trade fair I led negotiations for a high-value product that only had a display unit and passed customers to the sales team, creating a queue of orders. Before that, I was a young apprentice in administrative services at a multinational.'],
+ a3:['Em 2027 começo Engenharia Mecânica. Quero crescer em tecnologia, unindo comunicação, negócios e engenharia.','In 2027 I start a Mechanical Engineering degree. I want to grow in tech, bringing together communication, business and engineering.'],
+ f1:['Hoje','Now'],f1v:['Auxiliar de Marketing, Impercap Saunas (desde maio de 2026)','Marketing Assistant, Impercap Saunas (since May 2026)'],
+ f2:['Faço','I do'],f2v:['Vídeo com IA, edição, mascotes 3D, roteiro, desenvolvimento web','AI video, editing, 3D mascots, scriptwriting, web development'],
+ f3:['Idiomas','Languages'],f3v:['Português nativo, espanhol intermediário, inglês em desenvolvimento, russo básico','Portuguese (native), Spanish (intermediate), English (developing), Russian (basic)'],
+ f4:['Formação','Education'],f4v:['Engenharia Mecânica, início em 2027; cursos de IA generativa e IA para programação','Mechanical Engineering, starting 2027; courses in generative AI and AI for coding'],
+ f5:['Base','Based in'],
+ kT:['Vamos criar algo juntos?','Let’s make something together'],kL:['Estou aberto a oportunidades em marketing, conteúdo e tecnologia. Me chama por e-mail ou no LinkedIn.','I’m open to opportunities in marketing, content and tech. Reach me by email or on LinkedIn.'],
+ kC:['Copiar e-mail','Copy email'],foot:['Vídeos da Impercap exibidos como amostra de trabalho.','Impercap videos shown as work samples.'],
+ copied:['E-mail copiado.','Email copied.'],copyFail:['Não deu para copiar. Selecione o e-mail acima.','Couldn’t copy. Select the email above.']
+};
+let L='pt';
+try{const s=localStorage.getItem('bs-lang');if(s==='en'||s==='pt')L=s}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const playI='<svg viewBox="0 0 16 16"><path d="M3 1l12 7-12 7z"/></svg>';
+const card=w=>`<button class="card${w.v?' v':''}" type="button" data-id="${w.id}"><div class="thumb"><img src="img/${w.id}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="v/${w.id}.mp4"></video><span class="play">${playI}</span><span class="dur">${w.d}</span></div><div><h3>${esc(w.t[L])}</h3><div class="meta">${w.s?`<span class="tag rec">${L==='pt'?'Conceito':'Spec'}</span>`:''}${esc(w.k[L])}</div></div></button>`;
+function render(){
+ document.documentElement.lang=L==='pt'?'pt-BR':'en';
+ document.querySelectorAll('[data-i]').forEach(el=>{const v=S[el.dataset.i];if(v)el.textContent=v[L==='pt'?0:1]});
+ const f=W.find(w=>w.g==='feat');
+ document.getElementById('featured').innerHTML=card(f)+`<div><span class="tag rec">${L==='pt'?'Destaque':'Featured'}</span><p style="margin-top:14px">${esc(f.x[L])}</p></div>`;
+ for(const g of ['prod','vert','spec','masc','m3d','astra','clara'])document.getElementById('g-'+g).innerHTML=W.filter(w=>w.g===g).map(card).join('');
+ document.getElementById('cast').innerHTML=M.map(m=>{const n=typeof m.n==='string'?m.n:m.n[L];return `<figure><img src="img/m-${m.f}.jpg" alt="${esc(n)}" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(m[L])}</figcaption></figure>`}).join('');
+ document.getElementById('g-sheets').innerHTML=[1,2,3,4].map(n=>`<img src="img/clara-sheet-${n}.jpg" alt="${L==='pt'?'Folha de personagem da Alice':'Alice character sheet'} ${n}" loading="lazy">`).join('');
+ document.getElementById('persona').innerHTML=PER.map(x=>`<div><dt>${esc(x[0][L])}</dt><dd>${esc(x[1][L])}</dd></div>`).join('');
+ document.getElementById('g-code').innerHTML=P.map(p=>`<article class="proj"><div class="glyph"><svg viewBox="0 0 24 24"><path d="${p.i}"/></svg></div><h3>${esc(p.t[L])}</h3><p>${esc(p.x[L])}</p><div class="stack">${p.s.map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div></article>`).join('');
+ document.getElementById('g-tools').innerHTML=T.map(t=>`<span class="tool">${esc(t[0])}</span>`).join('');
+ document.getElementById('lang-pt').setAttribute('aria-pressed',L==='pt');
+ document.getElementById('lang-en').setAttribute('aria-pressed',L==='en');
+ document.getElementById('close').setAttribute('aria-label',L==='pt'?'Fechar':'Close');
+}
+function setLang(l){L=l;try{localStorage.setItem('bs-lang',l)}catch(e){}render()}
+document.getElementById('lang-pt').addEventListener('click',()=>setLang('pt'));
+document.getElementById('lang-en').addEventListener('click',()=>setLang('en'));
+const modal=document.getElementById('modal'),player=document.getElementById('player'),cap=document.getElementById('cap');
+let last=null;
+function open(id){const w=W.find(x=>x.id===id);if(!w)return;last=document.activeElement;player.src='v/'+id+'.mp4';player.poster='img/'+id+'.jpg';cap.textContent=w.t[L];modal.classList.add('on');document.getElementById('close').focus();player.play().catch(()=>{})}
+function close(){player.pause();player.removeAttribute('src');player.load();modal.classList.remove('on');if(last)last.focus()}
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)});
+document.getElementById('close').addEventListener('click',close);
+document.getElementById('reel-btn').addEventListener('click',()=>open('showreel'));
+modal.addEventListener('click',e=>{if(e.target===modal)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('on'))close()});
+const hover=matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(hover){
+ document.addEventListener('mouseover',e=>{const c=e.target.closest('.card');if(!c)return;const v=c.querySelector('.thumb video');if(!v)return;if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})});
+ document.addEventListener('mouseout',e=>{const c=e.target.closest('.card');if(!c||c.contains(e.relatedTarget))return;const v=c.querySelector('.thumb video');if(v)v.pause()});
+}
+document.getElementById('copy').addEventListener('click',async()=>{const o=document.getElementById('copied');try{await navigator.clipboard.writeText(document.getElementById('email').textContent);o.textContent=S.copied[L==='pt'?0:1]}catch(e){o.textContent=S.copyFail[L==='pt'?0:1]}});
+render();
+}
+</script>
+</body>
+</html>
