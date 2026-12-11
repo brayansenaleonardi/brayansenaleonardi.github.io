@@ -85,7 +85,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <a class="btn ghost" href="#contato" data-i="heroB2">Falar comigo</a>
     </div>
     <div class="stats">
-      <div><b>20</b><span data-i="st1">vídeos neste portfólio</span></div>
+      <div><b>21</b><span data-i="st1">vídeos neste portfólio</span></div>
       <div><b>5</b><span data-i="st2">mascotes criados para a marca</span></div>
       <div><b>10</b><span data-i="st3">ferramentas de IA no dia a dia</span></div>
     </div>
@@ -137,6 +137,8 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div class="sub"><h3 data-i="s3">Anúncios conceito</h3><p data-i="s3p">Estudos pessoais de publicidade com IA, para testar estética de produto premium.</p></div>
     <div class="grid" id="g-spec"></div>
     <p class="note" data-i="specN">Monster Energy, Malbec e Kooi Mooa são marcas de seus donos. Estes vídeos são estudos pessoais, sem vínculo nem encomenda das marcas.</p>
+    <div class="sub"><h3 data-i="s4">Curta-metragem</h3><p data-i="s4p">Ficção autoral, feita do roteiro à montagem com IA generativa.</p></div>
+    <div class="feat"><div id="g-curta"></div><div><span class="tag rec" data-i="fTag">Projeto pessoal</span><p style="margin-top:14px;color:var(--fog)" data-i="fDesc">Um homem assiste, uma por uma, às fitas caseiras que guardou de uma mulher, até chegar à última. Um drama curto em formato de filmagem doméstica, criado com IA generativa no Higgsfield.</p></div></div>
   </div>
 </section>
 
@@ -296,6 +298,7 @@ const W=[
  {id:'malbec',g:'spec',d:'0:10',t:{pt:'Malbec Gold',en:'Malbec Gold'},k:{pt:'Anúncio conceito · ElevenLabs, Seedance 2.0',en:'Spec ad · ElevenLabs, Seedance 2.0'},s:1,v:1},
  {id:'saunito-x',g:'masc',d:'0:09',t:{pt:'Saunito apresenta',en:'Saunito intro'},k:{pt:'Vinheta 3D do mascote principal',en:'3D bumper for the main mascot'}},
  {id:'modelo-3d-aquecedor',g:'m3d',d:'0:19',t:{pt:'Aquecedor elétrico em inox',en:'Stainless electric heater'},k:{pt:'Modelo 3D de equipamento Impercap',en:'3D model of an Impercap product'}},
+ {id:'fita-12',g:'curta',d:'0:45',t:{pt:'Fita 12',en:'Tape 12'},k:{pt:'Curta-metragem de drama · Higgsfield',en:'Short drama film · Higgsfield'}},
  {id:'astra',g:'astra',d:'0:35',t:{pt:'ASTRA em funcionamento',en:'ASTRA in action'},k:{pt:'Inspeção de uma garra paralela de 15 kg: componentes, montagem e memória de cálculo',en:'Inspecting a 15 kg parallel gripper: parts, assembly and calculation report'}},
  {id:'clara-1',g:'clara',v:1,d:'0:27',t:{pt:'Look acadêmico',en:'Academic look'},k:{pt:'Selfie falando para a câmera',en:'Talking-to-camera selfie'}},
  {id:'clara-2',g:'clara',v:1,d:'0:15',t:{pt:'Look acadêmico, corpo inteiro',en:'Academic look, full body'},k:{pt:'Movimento e dança',en:'Movement and dance'}},
@@ -340,6 +343,7 @@ const S={
  s3:['Anúncios conceito','Spec ads'],s3p:['Estudos pessoais de publicidade com IA, para testar estética de produto premium.','Personal AI advertising studies, exploring premium product aesthetics.'],
  specN:['Monster Energy, Malbec e Kooi Mooa são marcas de seus donos. Estes vídeos são estudos pessoais, sem vínculo nem encomenda das marcas.','Monster Energy, Malbec and Kooi Mooa belong to their owners. These videos are personal studies, not affiliated with or commissioned by the brands.'],
  m3:['Modelos 3D de produto','3D product models'],m3p:['Equipamentos modelados em 3D para vídeos e materiais de venda.','Equipment modelled in 3D for videos and sales material.'],
+ s4:['Curta-metragem','Short film'],s4p:['Ficção autoral, feita do roteiro à montagem com IA generativa.','Original fiction, made with generative AI from script to edit.'],fTag:['Projeto pessoal','Personal project'],fDesc:['Um homem assiste, uma por uma, às fitas caseiras que guardou de uma mulher, até chegar à última. Um drama curto em formato de filmagem doméstica, criado com IA generativa no Higgsfield.','A man watches, one by one, the home tapes he kept of a woman, until he reaches the last one. A short drama shot as home-video footage, made with generative AI in Higgsfield.'],
  aTag:['Projeto pessoal','Personal project'],aDesc:['O ASTRA é a plataforma que estou construindo para os meus projetos de engenharia mecânica. Aqui, a inspeção de uma garra paralela de 15 kg: lista de componentes, visualização 3D, montagem e exportação dos arquivos.','ASTRA is the platform I’m building for my mechanical engineering projects. Here, inspecting a 15 kg parallel gripper: parts list, 3D view, assembly and file export.'],
  clT:['Alice Bennett, influenciadora de IA','Alice Bennett, AI influencer'],clB:['Personagem 100% gerada por IA','100% AI-generated character'],
  clL:['Criei a Alice do zero no Higgsfield: rosto, personalidade, guarda-roupa e jeito de falar para a câmera. O desafio é manter a mesma pessoa em qualquer roupa, ângulo e cena. Para isso, cada look tem uma folha de personagem com cinco vistas antes de virar vídeo.','I created Alice from scratch in Higgsfield: face, personality, wardrobe and the way she talks to camera. The challenge is keeping the same person across any outfit, angle and scene. So every look gets a five-view character sheet before it becomes video.'],
@@ -372,7 +376,7 @@ function render(){
  document.querySelectorAll('[data-i]').forEach(el=>{const v=S[el.dataset.i];if(v)el.textContent=v[L==='pt'?0:1]});
  const f=W.find(w=>w.g==='feat');
  document.getElementById('featured').innerHTML=card(f)+`<div><span class="tag rec">${L==='pt'?'Destaque':'Featured'}</span><p style="margin-top:14px">${esc(f.x[L])}</p></div>`;
- for(const g of ['prod','vert','spec','masc','m3d','astra','clara'])document.getElementById('g-'+g).innerHTML=W.filter(w=>w.g===g).map(card).join('');
+ for(const g of ['prod','vert','spec','curta','masc','m3d','astra','clara'])document.getElementById('g-'+g).innerHTML=W.filter(w=>w.g===g).map(card).join('');
  document.getElementById('cast').innerHTML=M.map(m=>{const n=typeof m.n==='string'?m.n:m.n[L];return `<figure><img src="img/m-${m.f}.jpg" alt="${esc(n)}" loading="lazy"><figcaption><b>${esc(n)}</b>${esc(m[L])}</figcaption></figure>`}).join('');
  document.getElementById('g-sheets').innerHTML=[1,2,3,4].map(n=>`<img src="img/clara-sheet-${n}.jpg" alt="${L==='pt'?'Folha de personagem da Alice':'Alice character sheet'} ${n}" loading="lazy">`).join('');
  document.getElementById('persona').innerHTML=PER.map(x=>`<div><dt>${esc(x[0][L])}</dt><dd>${esc(x[1][L])}</dd></div>`).join('');
