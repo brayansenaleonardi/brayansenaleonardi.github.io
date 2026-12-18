@@ -168,4 +168,8 @@ async function mobileSave(blob,ext,share=false){
 
 $('hd').onclick=async()=>{const h=c.height;c.width=2160;c.height=h*2;try{draw(0,2);const result=await png();if(!result)throw Error();download(result,'-2x.png')}catch{msg('Use PNG normal neste dispositivo.')}finally{c.width=1080;c.height=h;draw()}};
 if(D.lyrics){parse();$('lyrics').open=true}draw();
+if(parent!==window){
+ document.querySelector('header').hidden=true;document.querySelector('header').style.display='none';
+ window.bridge={get lines(){return lines},choose,lookup,draw,parse,D};
+}
 </script></html>
