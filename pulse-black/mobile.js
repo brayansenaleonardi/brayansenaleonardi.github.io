@@ -64,3 +64,15 @@ $('#versions').onchange=e=>{child('matches').value=e.target.value;child('matches
 $('#playLine').onclick=toggle;
 $('#share').onclick=()=>{if(selected<0){$('#status').textContent='Escolha um verso primeiro.';return}api().choose(selected);open('social');frame.contentWindow.scrollTo(0,0)};
 })();
+if('mediaSession' in navigator){
+ a.addEventListener('playing',()=>{
+   if(!files.length)return;
+   const parts=files[index].name.replace(/\.[^.]+$/,'').split(' - ');
+   navigator.mediaSession.metadata=new MediaMetadata({artist:parts.length>1?parts.shift():'Pulse',title:parts.join(' - '),artwork:[{src:'./icon512.png',sizes:'512x512',type:'image/png'}]});
+   for(const [key,fn] of Object.entries({play,pause:()=>a.pause(),nexttrack:()=>load(index+1),previoustrack:()=>load(index-1),seekto:e=>{if(Number.isFinite(e.seekTime))a.currentTime=e.seekTime}})){
+     try{navigator.mediaSession.setActionHandler(key,fn)}catch{}
+   }
+ });
+ a.addEventListener('pause',()=>state(true));
+ a.addEventListener('playing',()=>state(false));
+}
