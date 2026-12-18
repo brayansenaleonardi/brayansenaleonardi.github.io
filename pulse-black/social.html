@@ -1,0 +1,171 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pulse Social</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0d12;color:#f3f5fa;font:15px/1.45 "Segoe UI",Arial,sans-serif}header,main{max-width:1140px;margin:auto;padding:18px 4%;display:flex;align-items:center;justify-content:space-between;gap:22px}header{border-bottom:1px solid #292b34;font-size:21px;font-weight:700}header span{color:#74f6bd}small,p,#msg{font-size:13px;color:#abb1c1;margin:6px 0}main{align-items:start;display:grid;grid-template-columns:1fr 1fr;gap:5%;padding-top:28px}section{min-width:0}aside{position:sticky;top:14px;text-align:center;background:radial-gradient(ellipse,#30374d,#151820 75%);border-radius:22px;padding:18px;min-width:0}canvas{max-width:100%;max-height:66vh;display:block;margin:0 auto 16px;box-shadow:0 9px 30px #0008}input,textarea,button,select,.btn{font:inherit;color:inherit;background:#1c202b;border:1px solid #363943;border-radius:10px;padding:10px 12px;min-width:0}textarea,input[type=text]{width:100%}input:not([type]){flex:1 1 140px}textarea{resize:vertical}button,select,.btn{cursor:pointer;font-weight:600;font-size:14px}button:hover,.btn:hover,select:hover{border-color:#82eec3}button:disabled{opacity:.6}button.on,.primary{background:#86f6c4;color:#071e17;border-color:transparent}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:9px 0}.row>*{flex:auto}h1{font-size:30px;margin:0 0 12px;letter-spacing:-1px}h2{font-size:15px;margin:18px 0 8px}.tag{color:#88e8bf;font-size:12px;font-weight:bold;letter-spacing:2px}label{font-size:13px;color:#d3d6de}.btn{text-align:center}summary{cursor:pointer;color:#99efcd;margin-top:12px}#lines{max-height:156px;overflow:auto}#lines button{display:block;width:100%;text-align:left;margin:4px 0}#msg{color:#93f7c9;min-height:20px}input[type=checkbox]{accent-color:#63dcaf}input[type=color]{padding:3px;width:40px;height:39px;flex:none}a{color:#86f6c4}@media(max-width:740px){main{display:flex;flex-direction:column;gap:15px}aside,section{width:100%;position:static}canvas{max-height:55vh}header small{display:none}}
+</style>
+<header><div><span>◉</span> Pulse <span>Social</span></div><a href="./" style="font-size:14px">← Pulse Black</a></header>
+<main><section><div class="tag">AGORA TOCANDO</div><h1>Qual verso ficou com você?</h1>
+<div class="row"><input id="song" maxlength="110" placeholder="Nome da faixa" aria-label="Faixa"><input id="artist" maxlength="90" placeholder="Artista" aria-label="Artista"></div>
+<div class="row"><label class="btn">Escolher foto ou capa<input type="file" id="file" accept="image/*" hidden></label><button id="reset">Remover imagem</button></div>
+<small id="resolution"></small><div class="row"><button id="lookup">Buscar letra</button><label><input id="auto" type="checkbox"> Buscar ao abrir</label></div>
+<small>Ao buscar, você envia faixa e artista ao LRCLIB. A busca ao abrir é opcional.</small>
+<select hidden id="matches" style="width:100%;margin:8px 0"></select><p id="lookupNote" role="status"></p><h2>Trecho ou dedicatória</h2><textarea id="quote" rows="3" maxlength="220" placeholder="Escreva aqui ou escolha um verso abaixo."></textarea>
+<div class="row"><button id="prev">← Anterior</button><button id="next">Próximo →</button><button id="more">+ Um verso</button><small id="counter"></small></div>
+<details id="lyrics"><summary>Letras, sincronização e tradução</summary><p>Importe um LRC, cole versos ou marque o tempo de cada linha. Selecione uma linha para usá-la no card.</p>
+<textarea id="raw" rows="5" maxlength="60000" placeholder="[00:03.00] Primeiro verso&#10;[00:07.50] Segundo verso"></textarea>
+<div class="row"><label class="btn">Abrir LRC / TXT<input type="file" id="lrc" accept=".lrc,.txt" hidden></label><button id="parse">Listar versos</button><button id="mark">Iniciar marcação</button></div>
+<div id="lines"></div>
+<div class="row"><select id="lang" aria-label="Idioma de origem"><option value="en">Inglês</option><option value="es">Espanhol</option><option value="fr">Francês</option><option value="it">Italiano</option><option value="de">Alemão</option><option value="ja">Japonês</option><option value="ko">Coreano</option></select><button id="translate">Traduzir trecho para PT</button><button id="all">Traduzir letra para PT</button></div>
+<div class="row"><button id="saveLrc">Salvar LRC para o Pulse</button><button id="undo">Restaurar original</button></div>
+<p id="hint">A tradução depende do suporte do navegador. Para exibir no desktop, importe o LRC salvo no menu Letras do Pulse.</p></details>
+<h2>Direção visual</h2><div class="row" id="styles"><button class="on">Aurora</button><button>Revista</button><button>Vinil</button><button>Noturno</button><input type="color" id="color" aria-label="Cor do detalhe" value="#94f5be"></div>
+<div class="row"><input id="handle" placeholder="@seuperfil" maxlength="34" aria-label="Perfil"><label><input type="checkbox" id="brand" checked> Assinatura Pulse</label></div>
+<p>No vídeo, as linhas ganham destaque em sequência. Use imagens e trechos que você possa publicar. Adicione a música pelo Instagram depois de salvar a arte.</p>
+</section><aside>
+<div class="row" id="formats"><button class="on">Story 9:16</button><button>Feed 4:5</button><button>Quadrado</button></div>
+<canvas width="1080" height="1920" id="card"></canvas>
+<div class="row"><button class="primary" id="save">Baixar PNG</button><button id="hd">PNG 2×</button><button id="copy">Copiar arte</button><button id="video">Animar • 8 s</button></div>
+<div class="row"><button id="caption">Copiar legenda</button><button id="share">Compartilhar…</button></div><div id="msg" role="status"></div>
+</aside></main>
+<script>
+const $=id=>document.getElementById(id),c=$('card'),g=c.getContext('2d'),D=window.pulse||{},msg=t=>$('msg').textContent=t,hint=t=>$('hint').textContent=t;
+let image=null,style=0,format=0,lines=[],idx=-1,original='',start=0,stamp=0,busy=false;
+const title=()=>$('song').value.trim()||'Minha faixa',artist=()=>$('artist').value.trim()||'Agora tocando',quote=()=>$('quote').value.trim();
+$('song').value=D.title||'';$('artist').value=D.artist||'';$('color').value=D.color||'#a2f4ce';$('raw').value=D.lyrics||'';
+if(D.cover?.length===98304){image=document.createElement('canvas');image.width=image.height=128;let ctx=image.getContext('2d'),a=ctx.createImageData(128,128);for(let i=0;i<16384;i++){let v=parseInt(D.cover.slice(i*6,i*6+6),16);a.data.set([v>>16,v>>8&255,v&255,255],4*i)}ctx.putImageData(a,0,0)}
+function font(sz,w=600,face='Arial'){g.font=w+' '+sz+'px '+face}
+function text(t,x,y,size,col,w=600,face='Arial',limit=880){font(size,w,face);g.fillStyle=col;g.fillText(t,x,y,limit)}
+function circle(x,y,r,fill){g.fillStyle=fill;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+function cover(x,y,w,h){if(!image)return;let a=Math.max(w/image.width,h/image.height);g.drawImage(image,(image.width-w/a)/2,(image.height-h/a)/2,w/a,h/a,x,y,w,h)}
+function block(t,x,y,w,h,max,face,col){
+ let rows=[],sz=max;
+ if(t.includes('\n')){for(const line of t.split('\n')){if(line.length<40){while(max>46){font(max,style===1?500:700,face);if(g.measureText(line).width<=w)break;max-=2;}}}sz=max;} t=t.replace(/\n{3,}/g,'\n\n');
+ for(;sz>=14;sz-=2){font(sz,style===1?500:700,face);rows=[];
+ for(let line of t.split('\n')){let r='';for(let token of line.split(/\s+/)){let next=r?r+' '+token:token;
+ if(g.measureText(next).width>w&&r){rows.push(r);r=''}
+ if(g.measureText(token).width>w){for(let ch of token){if(g.measureText(r+ch).width>w){rows.push(r);r=''}r+=ch}}else r=r?r+' '+token:token}rows.push(r)}
+ if(rows.length*sz*1.14<h)break}
+ if(sz<14){t=t.replace(/\s+/g,' ');return block(t,x,y,w,h,max,face,col)}
+ let active=Math.min(rows.length-1,Math.floor(rows.length*phase));rows.forEach((r,i)=>{g.fillStyle=busy&&quote()&&rows.length>1&&i===active?(style===1?'#a33221':$('color').value):col;g.globalAlpha=busy&&i!==active?.68:1;g.fillText(r,x,y+(h-rows.length*sz*1.14)/2+sz*(.9+i*1.14),w)});g.globalAlpha=1}
+let phase=0;function draw(t=0,scale=1){phase=t/(Math.PI*2);
+ let H=c.height/scale,W=1080,C=$('color').value,light=style===1,F=light?'#1c1917':'#fbfbff',quiet=light?'#645d55':'#c9cada',pad=H===1920?230:86,bottom=H-pad;
+ g.save();g.scale(scale,scale);g.imageSmoothingEnabled=true;g.imageSmoothingQuality="high";g.fillStyle=light?'#f3ede1':'#090b14';g.fillRect(0,0,W,H);
+ if(style===0||style===3){if(image){g.save();g.filter=style===0?'blur(48px)':'none';cover(-80,-80,W+160,H+160);g.restore();g.fillStyle=style===0?'#070714ba':'#0406118c';g.fillRect(0,0,W,H)}
+ let a=g.createRadialGradient(700+90*Math.cos(t),H*.24,10,600,H*.2,780);a.addColorStop(0,C+(style===0?'ab':'33'));a.addColorStop(1,C+'00');g.fillStyle=a;g.fillRect(0,0,W,H);
+ let b=g.createLinearGradient(0,0,0,H);b.addColorStop(0,'#05061347');b.addColorStop(.8,'#060712ef');g.fillStyle=b;g.fillRect(0,0,W,H)}
+ let cy=pad+55+(bottom-pad-315)*.29,R=Math.min((bottom-pad-310)*.275,305);
+ if(!image&&style===0){
+ g.save();g.translate(540,cy);let key=Array.from(title()+artist()).reduce((s,c)=>s+c.codePointAt(0),0)/40;
+ for(let i=0;i<95;i++){let f=i/95;g.strokeStyle=i%4?C:'#fff';g.lineWidth=i%10?1.4:3.1;g.globalAlpha=.17+.7*f;g.beginPath();
+ for(let j=0;j<=260;j++){let a=j*Math.PI/130,rad=R*(.24+f*.52+.13*Math.sin(3*a+t+key+f*6)+.11*Math.cos(4*a-t+f*3)+.04*Math.sin(a*9+f*8));
+ g.lineTo(Math.cos(a)*rad*1.22,Math.sin(a)*rad)}g.closePath();g.stroke()}
+ g.restore()
+ }else if(!image&&style===1){
+ g.save();g.translate(540,cy);g.fillStyle='#201e1a';g.fillRect(-447,-R,894,2*R);
+ let sunrise=g.createLinearGradient(0,-R,0,R);sunrise.addColorStop(0,'#ffeb9e');sunrise.addColorStop(1,'#eb452f');
+ circle(0,0,R*.88,sunrise);
+ for(let i=0;i<24;i++){let y=R*(i/24-.15),amp=R*(.06+i*.002);
+ g.beginPath();g.moveTo(-447,R);
+ for(let u=-447;u<=447;u+=2){let yy=y+amp*Math.sin(u*.012+t+i*.19)+amp*.44*Math.sin(u*.024+i*.16-t);g.lineTo(u,yy)}
+ g.lineTo(447,R);g.fillStyle='#201e1a';g.fill();g.strokeStyle='#f6d7aa';g.lineWidth=1.6;g.stroke()}g.restore()
+ }else if(style===2){
+ g.save();g.translate(540,cy);
+ g.shadowColor='#000a';g.shadowBlur=34;g.shadowOffsetY=22;circle(0,0,R+2,'#06070c');g.shadowColor='transparent';
+ let vinyl=g.createConicGradient(.47+t*.08,0,0);
+ ['#10111b','#252735','#646774','#202231','#0c0d16','#171925','#383943','#191b26','#10111b','#252735','#646774','#202231','#0c0d16','#171925','#383943','#191b26','#10111b'].forEach((c,i)=>vinyl.addColorStop(i/16,c));
+ circle(0,0,R,vinyl);for(let r=R*.525;r<R-5;r+=4.8){g.strokeStyle='rgba(0,0,0,.40)';g.lineWidth=1.55;g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.stroke()}
+ circle(0,0,R*.515,'#070812');circle(0,0,R*.485,C);g.rotate(t);g.save();circle(0,0,R*.472,C);g.clip();cover(-R*.472,-R*.472,R*.944,R*.944);g.restore();
+ if(!image){g.strokeStyle='#121421';g.lineWidth=3;for(let i=0;i<3;i++){g.beginPath();g.ellipse(0,0,R*.37,R*.145,i*Math.PI/3,0,Math.PI*2);g.stroke()}}
+ circle(0,0,10,'#fafafa99');circle(0,0,7,'#080914');g.restore()
+ }else if(style!==3){let w=light?888:2*R;g.save();g.beginPath();g.roundRect(540-w/2,cy-R,w,R*2,light?0:32);g.clip();cover(540-w/2,cy-R,w,2*R);g.restore()}
+ if(style===3){let halo=g.createRadialGradient(540,cy,0,540,cy,R*1.2);halo.addColorStop(0,C+'aa');halo.addColorStop(1,C+'00');circle(540,cy,1.2*R,halo);for(let i=0;i<1250;i++){let f=i/1250,a=i%3*2.094+t+f*5+Math.sin(i*115+t)*.43,r=f*R;circle(540+1.16*r*Math.cos(a),cy+.86*r*Math.sin(a),.75+i%6*.54,i%3?C:'#fff')}}
+ text('N O W   P L A Y I N G',92,pad,22,F,700);for(let i=0;i<17;i++){let h=8+32*Math.pow(Math.cos(i*.51+t*3),2);g.fillStyle=light?'#211c19':C;g.fillRect(850+8*i,pad-10-h/2,5,h)}
+ let y=cy+R+20;block(quote()||title(),92,y,895,bottom-185-y,light?92:78,light?'Georgia,serif':'Arial',F);
+ g.fillStyle=light?'#30271955':'#ffffff55';g.fillRect(92,bottom-160,895,2);
+ text(quote()?title():artist(),92,bottom-96,44,F,700);text(quote()?artist():'',92,bottom-48,32,quiet,400);
+ if($('brand').checked){for(let i=0;i<5;i++){let h=[10,21,32,21,10][i];g.fillStyle=light?'#171514':C;g.fillRect(92+i*8,bottom+11-h/2,5,h)}text('P U L S E',144,bottom+20,24,F,700)}
+ g.textAlign='right';text($('handle').value,987,bottom+20,27,F,500,'Arial',580);g.restore()}
+function buttons(id,fn){let list=[...$(id).querySelectorAll('button')];list.forEach((b,i)=>b.onclick=()=>{list.forEach(a=>a.classList.toggle('on',a===b));fn(i);draw()})}
+buttons('formats',i=>{format=i;c.height=[1920,1350,1080][i]});buttons('styles',i=>style=i);
+document.addEventListener('input',()=>{if(!busy)draw()});
+$('file').onchange=async e=>{try{loadingArt=null;image=await createImageBitmap(e.target.files[0]);resolution();draw()}catch{msg('Escolha uma imagem PNG ou JPG.')}};
+$('reset').onclick=()=>{loadingArt=null;image=null;$('file').value='';resolution();draw()};
+function choose(i,more=false){if(!lines.length){$('lyrics').open=true;$('raw').focus();return}if(more&&i>=lines.length)return;idx=Math.max(0,Math.min(i,lines.length-1));$('quote').value=((more?quote()+'\n':'')+lines[idx].v).slice(0,220);$('counter').textContent=(idx+1)+' / '+lines.length;[...$('lines').children].forEach((e,j)=>e.classList.toggle('on',idx===j));draw()}
+function parse(keep=false){
+ start=0;$('mark').textContent='Iniciar marcação';if(!keep)original=$('raw').value;
+ lines=[];for(let s of $('raw').value.split(/\r?\n/)){let matches=[...s.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)],v=s.replace(/\[[^\]]*\]/g,'').trim();if(!v)continue;
+ if(!matches.length)lines.push({v,t:null});else for(let m of matches)lines.push({v,t:+m[1]*60+ +m[2]})}
+ let off=Number($('raw').value.match(/\[offset:([+-]?\d+)\]/i)?.[1]||0)/1000;lines.forEach(l=>{if(l.t!==null)l.t=Math.max(0,l.t-off)});
+ if(lines.every(l=>l.t!=null))lines.sort((a,b)=>a.t-b.t);
+ $('lines').replaceChildren();idx=-1;lines.forEach((l,i)=>{let b=document.createElement('button');b.textContent=l.v;b.onclick=()=>choose(i);$('lines').append(b);if(l.t!=null&&l.t<=(D.time||0))idx=i});
+ if(lines.length)choose(Math.max(idx,0));hint(lines.length+' versos. Clique para escolher ou use as setas.')}
+$('parse').onclick=()=>parse();$('lrc').onchange=async e=>{$('raw').value=await e.target.files[0].text();parse()};
+$('prev').onclick=()=>choose(idx-1);$('next').onclick=()=>choose(idx+1);$('more').onclick=()=>{if(idx<lines.length-1)choose(idx+1,true)};
+$('undo').onclick=()=>{$('raw').value=original;parse(true)};
+function timed(){return lines.map(l=>{let n=Math.round(l.t*100),z=v=>String(v).padStart(2,'0');return '['+z(Math.floor(n/6000))+':'+z(Math.floor(n/100)%60)+'.'+z(n%100)+'] '+l.v}).join('\n')}
+$('mark').onclick=()=>{if(!start){parse();if(!lines.length)return;stamp=0;start=performance.now();$('mark').textContent='Marcar verso 1';hint('Toque a faixa desde o início junto com a marcação. Clique a cada verso.');return}
+ lines[stamp].t=(performance.now()-start)/1000;choose(stamp);stamp++;if(stamp===lines.length){$('raw').value=timed();parse(true);hint('Marcação concluída. Salve o LRC.')}else $('mark').textContent='Marcar verso '+(stamp+1)};
+function download(blob,name){if(native)return mobileSave(blob,name.split('.').pop());let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='Pulse-'+title().replace(/[^\p{L}\d -]/gu,'').slice(0,50)+name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)}
+$('saveLrc').onclick=()=>{parse(true);if(!lines.length||lines.some(l=>l.t==null))return hint('Marque os tempos antes de salvar.');download(new Blob([timed()],{type:'text/plain;charset=utf-8'}),'.lrc')};
+async function translate(all){try{if(!window.Translator)throw Error();let opts={sourceLanguage:$('lang').value,targetLanguage:'pt'};hint('Preparando tradução…');let tr=await Translator.create(opts);
+ if(all){parse();for(let l of lines)l.v=await tr.translate(l.v);$('raw').value=lines.every(l=>l.t!=null)?timed():lines.map(l=>l.v).join('\n');parse(true)}
+ else $('quote').value=(await tr.translate(quote())).slice(0,220);tr.destroy();draw();hint('Confira e edite a tradução antes de compartilhar.')}catch{hint('Tradução indisponível. Tente Chrome no desktop ou cole sua tradução.')}}$('translate').onclick=()=>translate(false);$('all').onclick=()=>translate(true);
+const png=()=>new Promise(ok=>c.toBlob(ok,'image/png'));
+$('save').onclick=async()=>download(await png(),'-'+c.height+'.png');
+$('copy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':await png()})]);msg('Arte copiada.')}catch{msg('Use Baixar PNG neste navegador.')}};
+$('caption').onclick=async()=>{try{await navigator.clipboard.writeText([quote(),title()+' — '+artist(),$('brand').checked?'#PulseSocial':''].filter(Boolean).join('\n\n'));msg('Legenda copiada.')}catch{msg('Área de transferência indisponível.')}};
+$('share').onclick=async()=>{if(native)return mobileSave(await png(),'png',true);let files=[new File([await png()],'Pulse.png',{type:'image/png'})];if(!navigator.canShare?.({files}))return msg('Use Baixar PNG e envie pelo aplicativo da sua escolha.');try{await navigator.share({files})}catch{}};
+$('video').onclick=async()=>{if(busy)return;let stream;try{let type=['video/mp4;codecs=avc1.420028','video/mp4','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));if(!type)throw Error();
+ busy=true;document.querySelectorAll('button,input,textarea,select').forEach(b=>b.disabled=true);
+ stream=c.captureStream(30);let rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:15500000}),parts=[],ext=type.includes('mp4')?'mp4':'webm';
+ rec.ondataavailable=e=>parts.push(e.data);let done=new Promise((ok,err)=>{rec.onstop=ok;rec.onerror=err});rec.start();let t=performance.now();
+ await new Promise(ok=>{function tick(){let f=(performance.now()-t)/8000;draw(f*Math.PI*2);msg('Animando… '+Math.min(100,Math.floor(100*f))+'% • mantenha esta aba aberta');if(f<1)requestAnimationFrame(tick);else ok()}tick()});rec.stop();await done;download(new Blob(parts,{type}),'.'+ext);msg('Vídeo sem áudio • '+ext.toUpperCase())}catch{msg('Animação indisponível neste navegador. Use o PNG.')}finally{stream?.getTracks().forEach(t=>t.stop());busy=false;document.querySelectorAll('button,input,textarea,select').forEach(b=>b.disabled=false);draw()}};
+const native=window.PulseAndroid;
+function resolution(){
+ let w=image?.naturalWidth||image?.width,h=image?.naturalHeight||image?.height;
+ $('resolution').textContent=image?w+' × '+h+' px  •  '+(Math.min(w,h)<600?'Para mais nitidez, escolha uma capa maior.':'Imagem original carregada.'):'Arte vetorial • sem capa';
+}
+let loadingArt=D.hd;
+if(loadingArt){const hi=new Image();hi.onload=()=>{if(loadingArt){image=hi;resolution();draw()}};hi.src=loadingArt}
+resolution();
+const norm=v=>(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\d]/gu,'');
+let results=[];
+const lookupNote=t=>$('lookupNote').textContent=t;
+function applyLyrics(row){
+ if(!row)return;
+ const before=quote();$('raw').value=row.syncedLyrics||row.plainLyrics||'';parse();if(before)$('quote').value=before;
+ $('lyrics').open=true;draw();lookupNote(row.syncedLyrics?'Letra sincronizada. Confira a versão e selecione os versos.':'Letra sem marcação de tempo. Selecione os versos ou marque os tempos.');
+}
+async function lookup(){
+ const a=$('artist').value.trim(),s=$('song').value.trim(),originalText=$('raw').value;
+ if(!a||!s){lookupNote('Preencha a faixa e o artista.');return}
+ $('lookup').disabled=true;$('matches').hidden=true;lookupNote('Procurando no LRCLIB…');
+ const abort=new AbortController(),timeout=setTimeout(()=>abort.abort(),12000);
+ try{
+ const request=async q=>{let response=await fetch('https://lrclib.net/api/search?'+new URLSearchParams(q),{credentials:'omit',referrerPolicy:'no-referrer',signal:abort.signal});if(!response.ok)throw Error();return await response.json()};
+ let list=await request({track_name:s,artist_name:a});
+ if(!list.length&&/[([]/.test(s))list=await request({track_name:s.split(/[([]/)[0].trim(),artist_name:a});
+ if(a!==$('artist').value.trim()||s!==$('song').value.trim())return lookupNote('A faixa mudou. Busque novamente.');
+ let eligible=r=>norm(r.trackName)===norm(s)&&norm(r.artistName)===norm(a)&&(!D.duration||!r.duration||Math.abs(D.duration-r.duration)<=4);
+ let score=r=>100*eligible(r)+10*!!r.syncedLyrics-(D.duration?Math.min(9,Math.abs(D.duration-r.duration)):0);
+ results=list.filter(r=>r.syncedLyrics||r.plainLyrics).sort((x,y)=>score(y)-score(x)).slice(0,18);
+ if(!results.length){lookupNote('Nenhuma letra encontrada. Confira os nomes ou cole um trecho.');return}
+ let picker=$('matches');picker.replaceChildren(new Option('Escolha uma versão…',''));
+ results.forEach((r,i)=>picker.add(new Option([r.trackName,r.artistName,r.albumName,r.syncedLyrics?'com tempos':'texto'].filter(Boolean).join(' · '),String(i))));
+ picker.hidden=false;
+ if(eligible(results[0])&&!originalText&&!$('raw').value){picker.value='0';applyLyrics(results[0])}else lookupNote('Confira as versões e escolha a correta. A seleção substitui a letra no editor.');
+ }catch{lookupNote('Busca indisponível. Verifique a conexão ou use o campo de texto.')}
+ finally{clearTimeout(timeout);$('lookup').disabled=false}
+}
+$('lookup').onclick=lookup;$('matches').onchange=e=>{if(e.target.value!=='')applyLyrics(results[+e.target.value])};
+try{$('auto').checked=localStorage.getItem('pulseAuto')==='yes'}catch{}
+$('auto').onchange=()=>{try{localStorage.setItem('pulseAuto',$('auto').checked?'yes':'no')}catch{lookupNote('Não foi possível lembrar esta escolha.')}if($('auto').checked&&!D.lyrics)lookup()};
+if($('auto').checked&&D.artist&&D.title&&!D.lyrics)lookup();
+if(native){$('share').textContent='Enviar PNG';$('copy').hidden=true;$('caption').onclick=()=>native.caption([quote(),title()+' — '+artist(),$('brand').checked?'#PulseSocial':''].filter(Boolean).join('\n\n'))}
+async function mobileSave(blob,ext,share=false){
+ try{let data=new Uint8Array(await blob.arrayBuffer());if(!native.begin(ext,share))throw Error();
+ for(let offset=0;offset<data.length;offset+=49152){if(!native.chunk(btoa(String.fromCharCode(...data.subarray(offset,offset+49152)))))throw Error()}
+ if(!native.finish())throw Error();msg('Salvo em Downloads / Pulse.')}catch{native.cancelSave();msg('Falha ao salvar. Verifique o espaço livre.')}}
+
+$('hd').onclick=async()=>{const h=c.height;c.width=2160;c.height=h*2;try{draw(0,2);const result=await png();if(!result)throw Error();download(result,'-2x.png')}catch{msg('Use PNG normal neste dispositivo.')}finally{c.width=1080;c.height=h;draw()}};
+if(D.lyrics){parse();$('lyrics').open=true}draw();
+</script></html>
